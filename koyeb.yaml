@@ -1,0 +1,90 @@
+# Koyeb manifest (reference).
+# You can deploy via Koyeb CLI or use as a guide for UI setup.
+# Note: environment values should be configured as secrets/vars in Koyeb.
+
+name: telegram-downloader-bot
+
+services:
+  - name: bot
+    type: worker
+    build:
+      type: docker
+      dockerfile: Dockerfile
+    run:
+      command: python -m app.bot
+    env:
+      - key: APP_BOT_TOKEN
+        scope: runtime
+        value: ""
+      - key: APP_REDIS_URL
+        scope: runtime
+        value: ""
+      - key: APP_LOG_LEVEL
+        scope: runtime
+        value: "INFO"
+      - key: APP_DOWNLOADS_DIR
+        scope: runtime
+        value: "/tmp/downloads"
+      - key: APP_FREE_REQUESTS_PER_HOUR
+        scope: runtime
+        value: "10"
+      - key: APP_JOB_TIMEOUT_SEC
+        scope: runtime
+        value: "900"
+      - key: APP_MAX_CONCURRENT_JOBS
+        scope: runtime
+        value: "2"
+      - key: APP_PREMIUM_USER_IDS
+        scope: runtime
+        value: ""
+      - key: APP_COBALT_ENABLED
+        scope: runtime
+        value: "true"
+      - key: APP_COBALT_API_URL
+        scope: runtime
+        value: "https://api.cobalt.tools/api/json"
+      - key: APP_COBALT_API_KEY
+        scope: runtime
+        value: ""
+
+  - name: worker
+    type: worker
+    build:
+      type: docker
+      dockerfile: Dockerfile
+    run:
+      command: python -m app.worker
+    env:
+      - key: APP_BOT_TOKEN
+        scope: runtime
+        value: ""
+      - key: APP_REDIS_URL
+        scope: runtime
+        value: ""
+      - key: APP_LOG_LEVEL
+        scope: runtime
+        value: "INFO"
+      - key: APP_DOWNLOADS_DIR
+        scope: runtime
+        value: "/tmp/downloads"
+      - key: APP_FREE_REQUESTS_PER_HOUR
+        scope: runtime
+        value: "10"
+      - key: APP_JOB_TIMEOUT_SEC
+        scope: runtime
+        value: "900"
+      - key: APP_MAX_CONCURRENT_JOBS
+        scope: runtime
+        value: "2"
+      - key: APP_PREMIUM_USER_IDS
+        scope: runtime
+        value: ""
+      - key: APP_COBALT_ENABLED
+        scope: runtime
+        value: "true"
+      - key: APP_COBALT_API_URL
+        scope: runtime
+        value: "https://api.cobalt.tools/api/json"
+      - key: APP_COBALT_API_KEY
+        scope: runtime
+        value: ""
